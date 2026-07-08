@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Jia Yang · Project Review Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0f1117; --bg-alt:#161923; --card:#1c2030; --card-hover:#232840;
+    --text:#e8eaf0; --muted:#9aa0b4; --line:#2b3145;
+    --primary:#5b8cff; --primary-dark:#3a6cf0;
+    --green:#37c98a; --amber:#f2b45a; --violet:#a682ff; --rose:#ff7597; --teal:#39c7c7;
+    --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+
+  header.hero{padding:54px 0 30px;border-bottom:1px solid var(--line);background:radial-gradient(1200px 400px at 20% -10%, rgba(91,140,255,.15), transparent)}
+  .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600}
+  h1{font-family:'Poppins',sans-serif;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;margin:.3rem 0 .5rem;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:1.02rem;max-width:640px}
+  .stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+  .stat b{font-family:'Poppins';font-size:1.5rem;color:var(--text);display:block;line-height:1}
+  .stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:.8rem;color:var(--muted)}
+  .legend .chip{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%}
+  .d-live{background:var(--green)} .d-priv{background:var(--amber)} .d-wip{background:var(--violet)} .d-caveat{background:var(--rose)}
+
+  section.group{padding:40px 0 6px}
+  .group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .group-head h2{font-family:'Poppins';font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
+  .group-head .count{font-size:.8rem;color:var(--muted);background:var(--bg-alt);padding:3px 10px;border-radius:20px;border:1px solid var(--line)}
+  .group-head .accent{width:4px;height:22px;border-radius:3px;align-self:center}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 19px;display:flex;flex-direction:column;gap:11px;transition:transform .22s ease,background .22s ease,border-color .22s ease;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-5px);background:var(--card-hover);border-color:var(--primary)}
+  .card .topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card h3{font-family:'Poppins';font-size:1.06rem;font-weight:600;line-height:1.25}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:.66rem;font-weight:600;padding:3px 8px;border-radius:20px;letter-spacing:.03em;white-space:nowrap}
+  .b-live{background:rgba(55,201,138,.15);color:var(--green)}
+  .b-priv{background:rgba(242,180,90,.15);color:var(--amber)}
+  .b-wip{background:rgba(166,130,255,.16);color:var(--violet)}
+  .b-caveat{background:rgba(255,117,151,.15);color:var(--rose)}
+  .card p.desc{font-size:.87rem;color:var(--muted);flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:.68rem;color:var(--muted);background:var(--bg-alt);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+  .visit{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--primary)}
+  .card:hover .visit{color:#8fb0ff}
+  .visit svg{width:14px;height:14px}
+  .pw{font-size:.7rem;color:var(--amber);font-family:ui-monospace,monospace;background:rgba(242,180,90,.1);padding:2px 7px;border-radius:6px;border:1px solid rgba(242,180,90,.25)}
+  .nolink{font-size:.78rem;color:var(--muted);font-style:italic}
+  .card.disabled{opacity:.72}
+
+  footer{margin-top:50px;padding:26px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;text-align:center}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Project Review Board</div>
+    <h1>Everything you've built with Claude</h1>
+    <p class="sub">One month of work, in one place. Every live site, tool, and business asset — grouped, described, and one tap away. Tap any card to open it live.</p>
+    <div class="stats">
+      <div class="stat"><b>18</b><span>Live links</span></div>
+      <div class="stat"><b>6</b><span>Areas</span></div>
+      <div class="stat"><b>~1 mo</b><span>Since you started</span></div>
+    </div>
+    <div class="legend">
+      <span class="chip"><span class="dot d-live"></span>Live &amp; public</span>
+      <span class="chip"><span class="dot d-priv"></span>Password-gated</span>
+      <span class="chip"><span class="dot d-wip"></span>In progress / internal</span>
+      <span class="chip"><span class="dot d-caveat"></span>Has open items before go-live</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- JYM STUDIO -->
+  <section class="group">
+    <div class="group-head"><span class="accent" style="background:var(--teal)"></span><h2>JYM Studio — AI video for doctors</h2><span class="count">8 links</span></div>
+    <div class="grid">
+      <a class="card" href="https://jym-hub.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>JYM Studio Hub</h3><div class="badges"><span class="badge b-priv">Private</span></div></div>
+        <p class="desc">Your internal command centre — portfolio, video library, client list, pricing, P&amp;L and roadmap for the AI-presenter video business.</p>
+        <div class="tags"><span class="tag">Dashboard</span><span class="tag">Business</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://jym-studio.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>JYM Studio Portfolio</h3><div class="badges"><span class="badge b-live">Live</span></div></div>
+        <p class="desc">Public sales site pitching AI patient-education Reels to doctors, with three finished sample reels across eye &amp; knee specialties.</p>
+        <div class="tags"><span class="tag">Marketing</span><span class="tag">Portfolio</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://jym-capture-kit.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Client Capture Kit</h3><div class="badges"><span class="badge b-live">Live</span></div></div>
+        <p class="desc">The one-page guide each client follows to record the video &amp; voice you need to build their digital twin.</p>
+        <div class="tags"><span class="tag">Onboarding</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://deploy-dusky-iota.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Dr Ng — Myopia Reel</h3><div class="badges"><span class="badge b-live">Live</span><span class="badge b-caveat">Consent gate</span></div></div>
+        <p class="desc">Finished childhood-myopia reel using Dr Ng's own avatar &amp; real voice. Private review page — needs his written consent before any public post.</p>
+        <div class="tags"><span class="tag">Reel</span><span class="tag">Done</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://icl-site-three.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Dr Theng — ICL Reel</h3><div class="badges"><span class="badge b-priv">Private</span><span class="badge b-caveat">Licensing gate</span></div></div>
+        <p class="desc">ICL vision-correction hero reel built on licensed EVO manufacturer footage. Needs STAAR/EVO &amp; clinic sign-off before publishing.</p>
+        <div class="tags"><span class="tag">Reel</span><span class="tag">Eye</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://dr-low-limjyg-limjygs-projects.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Dr Low — Client Brief</h3><div class="badges"><span class="badge b-priv">Private</span></div></div>
+        <p class="desc">Personalised single-page brief (cataract / glaucoma) with script options and the embedded sample reel.</p>
+        <div class="tags"><span class="tag">Client brief</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://dr-ng.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Dr Ng — Client Brief</h3><div class="badges"><span class="badge b-priv">Private</span></div></div>
+        <p class="desc">Personalised brief for childhood myopia (Aurora Eye Centre), with the short reel embedded for approval.</p>
+        <div class="tags"><span class="tag">Client brief</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://dr-alvin.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Dr Alvin — Client Brief</h3><div class="badges"><span class="badge b-priv">Private</span></div></div>
+        <p class="desc">Knee pain &amp; osteoarthritis brief (Pinnacle Orthopaedic) with two reels to choose between, both embedded.</p>
+        <div class="tags"><span class="tag">Client brief</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- HEALTHCARE TOOLS -->
+  <section class="group">
+    <div class="group-head"><span class="accent" style="background:var(--primary)"></span><h2>Healthcare tools</h2><span class="count">2 links</span></div>
+    <div class="grid">
+      <a class="card" href="https://limjyg.github.io/drug-dosages/" target="_blank" rel="noopener">
+        <div class="topline"><h3>Paediatric Drug Dose Helper</h3><div class="badges"><span class="badge b-live">Live</span><span class="badge b-caveat">Verify doses</span></div></div>
+        <p class="desc">Weight- &amp; age-based dosing helper for your clinic, safe for parents to use. A few dosing values still await your final confirmation.</p>
+        <div class="tags"><span class="tag">Clinic</span><span class="tag">Tool</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://limjyg.github.io/medical-alumni-website/" target="_blank" rel="noopener">
+        <div class="topline"><h3>Medical Alumni Association</h3><div class="badges"><span class="badge b-live">Live</span><span class="badge b-caveat">Placeholder copy</span></div></div>
+        <p class="desc">Modern, mobile-friendly redesign of medicalalumni.org.sg in an institutional Johns-Hopkins style. Chairman's message is still placeholder text.</p>
+        <div class="tags"><span class="tag">Website</span><span class="tag">Redesign</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PERSONAL & HEALTH -->
+  <section class="group">
+    <div class="group-head"><span class="accent" style="background:var(--rose)"></span><h2>Personal &amp; health</h2><span class="count">1 link</span></div>
+    <div class="grid">
+      <a class="card" href="https://anchor-app-xi-nine.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Anchor</h3><div class="badges"><span class="badge b-live">Live</span><span class="badge b-priv">Personal</span></div></div>
+        <p class="desc">Your private, on-device app to moderate drinking — morning script, craving SOS, drink log, camera pulse/HRV and progress charts. All data stays on your phone.</p>
+        <div class="tags"><span class="tag">PWA</span><span class="tag">Evidence-based</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CLIENTS & COACHING -->
+  <section class="group">
+    <div class="group-head"><span class="accent" style="background:var(--green)"></span><h2>Clients &amp; coaching</h2><span class="count">2 links</span></div>
+    <div class="grid">
+      <a class="card" href="https://josh-yeo-golf.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Josh Yeo Golf</h3><div class="badges"><span class="badge b-live">Live</span><span class="badge b-caveat">Placeholders</span></div></div>
+        <p class="desc">Marketing site for golf coach Joshua Yeo — "the coach is the brand." Still needs his real photos, email and confirmed pricing before go-live.</p>
+        <div class="tags"><span class="tag">Landing page</span><span class="tag">Marketing</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://josh-golf-market-research.vercel.app" target="_blank" rel="noopener">
+        <div class="topline"><h3>Josh Golf — Market Research</h3><div class="badges"><span class="badge b-priv">Internal</span></div></div>
+        <p class="desc">The competitive analysis &amp; positioning report behind the golf site — a strategy doc to show Josh where he fits the market.</p>
+        <div class="tags"><span class="tag">Strategy</span><span class="tag">Report</span></div>
+        <div class="foot"><span class="visit">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- LITTLE FOREST & BUSINESSES -->
+  <section class="group">
+    <div class="group-head"><span class="accent" style="background:var(--amber)"></span><h2>Little Forest &amp; your businesses</h2><span class="count">2 links</span></div>
+    <div class="grid">
+      <a class="card" href="https://littleforest.sg" target="_blank" rel="noopener">
+        <div class="topline"><h3>Little Forest</h3><div class="badges"><span class="badge b-wip">Systems</span></div></div>
+        <p class="desc">Your pre-school enrichment company. Behind the public site you've built a Google-Sheets CRM pipeline, a 30-day Instagram content system and the CEO/CTO/CFO decision framework.</p>
+        <div class="tags"><span class="tag">CRM</span><span class="tag">Social</span><span class="tag">Strategy</span></div>
+        <div class="foot"><span class="visit">Visit site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+      <a class="card" href="https://www.twodoctors.sg" target="_blank" rel="noopener">
+        <div class="topline"><h3>Two Doctors Aquaponics</h3><div class="badges"><span class="badge b-live">Live</span></div></div>
+        <p class="desc">Your aquaponics farming business — the next candidate for enquiry-handling and sensor-monitoring automations (see the n8n report).</p>
+        <div class="tags"><span class="tag">Farming</span><span class="tag">Business</span></div>
+        <div class="foot"><span class="visit">Visit site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FUN / GAMES -->
+  <section class="group">
+    <div class="group-head"><span class="accent" style="background:var(--violet)"></span><h2>Fun &amp; games</h2><span class="count">1 link</span></div>
+    <div class="grid">
+      <a class="card" href="https://limjyg.github.io/pokemon-guess-game/" target="_blank" rel="noopener">
+        <div class="topline"><h3>Who's That Pokémon?</h3><div class="badges"><span class="badge b-live">Live</span></div></div>
+        <p class="desc">Silhouette-guessing game across all 232 Pokémon, three difficulty modes, synthesised chiptune audio and a global leaderboard.</p>
+        <div class="tags"><span class="tag">Game</span><span class="tag">Vanilla JS</span></div>
+        <div class="foot"><span class="visit">Play <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Personal project board · some links are private &amp; password-protected (owner access only).<br/>
+    Built from project notes · <span id="today"></span>
+  </div>
+</footer>
+<script>document.getElementById('today').textContent=new Date().toLocaleDateString('en-SG',{year:'numeric',month:'long',day:'numeric'});</script>
+</body>
+</html>
